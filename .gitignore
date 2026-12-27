@@ -1,0 +1,17 @@
+# Project Artifacts
+.venv/
+__pycache__/
+*.pyc
+
+# Hugo Build Artifacts
+website/public/
+website/resources/
+website/hugo_stats.json
+website-archive.tar.gz
+
+# Pages waiting for a decision
+review/
+
+# Local preview settings
+.claude/
+website/.hugo_build.lock

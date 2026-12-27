@@ -1,0 +1,9 @@
+{{- /* Adds the part number when an earlier part of the series has the very same title. */ -}}
+{{- $title := .Title -}}
+{{- with partial "series_info.html" . -}}
+  {{- $number := add .pos 1 -}}
+  {{- range first .pos .parts -}}
+    {{- if eq (lower .page.Title) (lower $.Title) -}}{{- $title = printf "%s (%d)" $.Title $number -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- return $title -}}

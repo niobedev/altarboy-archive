@@ -1,0 +1,117 @@
+baseURL: "https://altarboy.housetoral.uk/"
+languageCode: en-us
+title: Altarboy Story Archive
+theme: PaperMod
+# Show section and author names exactly as written
+capitalizeListTitles: false
+
+services:
+  rss:
+    limit: 50
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+params:
+  defaultTheme: light
+  showCodeCopyButtons: true
+  ShowReadingTime: false
+  ShowShareButtons: false
+  ShowPostNavLinks: true
+  ShowBreadCrumbs: true
+  author: Altarboy Story Archive
+  mainSections:
+    - stories
+  # Folders with archived pages; the front page lists only mainSections
+  categories: [stories, reviews, letters, home-built, information]
+  description: "A clean, searchable archive of chastity stories, reviews and letters from Altairboy's Chastity Belt Site. Explore our collection of adult, explicit, and sensitive material."
+  contactEmail: victoria@housetoral.uk
+  homeInfoParams:
+    Title: "Welcome to Altarboy Story Archive"
+    Content: |
+      A clean, searchable archive of stories, reviews and letters from <a href="https://tpe.serve101.org/altarboy/newstuff.php">Altairboy's Chastity Belt Site</a>, 1996–2018.
+
+      <div class="content-warning">
+        <strong>⚠️ CONTENT WARNING: 18+ MATURE AUDIENCES ONLY</strong><br>
+        This archive contains adult, explicit, and sensitive material. It is intended for mature audiences only. By continuing to browse this site, you acknowledge that you are of legal age to view such content.
+      </div>
+
+outputs:
+  home:
+    - HTML
+    - RSS
+    - JSON
+  # No per-tag RSS, nobody subscribes to it
+  taxonomy:
+    - HTML
+  term:
+    - HTML
+
+taxonomies:
+  tag: tags
+  author: authors
+
+pagination:
+  pagerSize: 20
+  path: page
+  disableAliases: true
+
+frontmatter:
+  date:
+    - date
+    - publishDate
+    - lastmod
+  lastmod:
+    - :git
+    - lastmod
+    - date
+    - publishDate
+    - :fileModTime
+
+enableRobotsTXT: true
+
+sitemap:
+  changefreq: weekly
+  priority: 0.5
+  filename: sitemap.xml
+
+menu:
+  main:
+    - identifier: stories
+      name: Stories
+      url: /stories/
+      weight: 10
+    - identifier: reviews
+      name: Reviews
+      url: /reviews/
+      weight: 15
+    - identifier: letters
+      name: Letters
+      url: /letters/
+      weight: 20
+    - identifier: home-built
+      name: Home Built
+      url: /home-built/
+      weight: 25
+    - identifier: information
+      name: Information
+      url: /information/
+      weight: 27
+    - identifier: authors
+      name: Authors
+      url: /authors/
+      weight: 30
+    - identifier: purpose
+      name: Purpose
+      url: /purpose/
+      weight: 35
+    - identifier: search
+      name: Search
+      url: /search/
+      weight: 38
+    - identifier: original
+      name: Original Site
+      url: "https://tpe.serve101.org/altarboy/newstuff.php"
+      weight: 40

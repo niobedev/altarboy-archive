@@ -1,0 +1,32 @@
+{{- $date := "" -}}
+{{- if .Date }}
+{{- $date = .Date -}}
+{{- else if .Params.date }}
+{{- $date = .Params.date -}}
+{{- end -}}
+
+{{- if $date }}
+{{- if eq .Params.date_precision "month" }}
+<span title="Taken from the file name; exact day unknown">{{ $date.Format "January 2006" }}</span>
+{{- else if eq .Params.date_precision "year" }}
+<span title="Approximate; the page has no date">{{ $date.Format "2006" }}</span>
+{{- else }}
+<span title='{{ $date.Format "2006-01-02" }}'>{{ $date.Format "January 2, 2006" }}</span>
+{{- end }}
+{{- end -}}
+
+{{- with .GetTerms "authors" }}
+<span> · {{ range first 1 . }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}</span>
+{{- end -}}
+
+{{- if and (in site.Params.categories .Type) (ne .Type "stories") }}
+<span> · <a href="{{ .CurrentSection.RelPermalink }}">{{ .CurrentSection.Title }}</a></span>
+{{- end -}}
+
+{{- if .Params.original_url }}
+<span> · <a href="{{ .Params.original_url }}" target="_blank" rel="noopener noreferrer">Original Page</a></span>
+{{- end -}}
+
+{{- with .GetTerms "categories" }}
+<span> · {{ range $i, $c := . }}{{ if $i }}, {{ end }}<a href="{{ $c.RelPermalink }}">{{ $c.LinkTitle }}</a>{{ end }}</span>
+{{- end -}}

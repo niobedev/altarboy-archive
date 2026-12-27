@@ -1,0 +1,25 @@
+{{- /*
+  Reads data/series.yaml. Returns a map of page path -> (parts, pos, label) for
+  every story that belongs to a series. Always call through partialCached.
+*/ -}}
+{{- $info := newScratch -}}
+{{- $pages := newScratch -}}
+{{- range where site.RegularPages "Type" "in" site.Params.categories -}}
+  {{- $pages.Set .File.ContentBaseName . -}}
+{{- end -}}
+{{- range $series := site.Data.series -}}
+  {{- $parts := slice -}}
+  {{- range $id := $series.stories -}}
+    {{- with $pages.Get (string $id) -}}
+      {{- if $info.Get .Path -}}{{- errorf "series.yaml: story %s is listed twice" (string $id) -}}{{- end -}}
+      {{- $parts = $parts | append (dict "page" .) -}}
+    {{- else -}}
+      {{- errorf "series.yaml: there is no story %s" (string $id) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $format := cond (eq $series.complete false) "Story %d of %d in this series" "Part %d of %d" -}}
+  {{- range $i, $part := $parts -}}
+    {{- $info.Set $part.page.Path (dict "parts" $parts "pos" $i "label" (printf $format (add $i 1) (len $parts))) -}}
+  {{- end -}}
+{{- end -}}
+{{- return $info.Values -}}

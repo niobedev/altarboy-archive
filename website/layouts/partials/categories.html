@@ -1,0 +1,9 @@
+{{- /* Links to every category with its number of pages. The front page counts as Stories. */ -}}
+{{- $here := cond .IsHome "stories" .Type }}
+<nav class="categories" aria-label="Categories">
+  {{- range site.Params.categories }}
+  {{- with site.GetPage (printf "/%s" .) }}
+  <a href="{{ .RelPermalink }}"{{ if eq .Type $here }} aria-current="page"{{ end }}>{{ .Title }} <span class="term-count">{{ len .RegularPages }}</span></a>
+  {{- end }}
+  {{- end }}
+</nav>
